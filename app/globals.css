@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-cream: 246 239 227;
+    --color-sugar: 255 253 248;
+    --color-espresso: 58 42 30;
+    --color-cherry: 142 44 59;
+    --color-pistachio: 124 154 107;
+    --color-gold: 201 144 74;
+    --color-flour: 216 206 194;
+  }
+
+  html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-cream text-espresso font-sans antialiased;
+    font-feature-settings: "ss01", "ss02", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-cherry));
+    color: rgb(var(--color-sugar));
+  }
+
+  /* Visible focus state for keyboard users */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-cherry));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Hide default focus for mouse, keep for keyboard */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1480px] px-6 sm:px-8 lg:px-12;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-[1180px] px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Paper grain texture overlay, fixed to viewport so it never repaints during scroll */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.227 0 0 0 0 0.165 0 0 0 0 0.118 0 0 0 0.22 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  }
+
+  .flour-dust {
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 0.98 0 0 0 0 0.94 0 0 0 0.35 0'/></filter><rect width='600' height='600' filter='url(%23d)'/></svg>");
+    background-size: cover;
+  }
+
+  /* Reveal mask: starts hidden, RevealText component animates the inner span */
+  .mask-line {
+    overflow: hidden;
+    display: block;
+  }
+
+  .mask-line > span {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .underline-grow {
+    position: relative;
+  }
+
+  .underline-grow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .underline-grow:hover::after,
+  .underline-grow:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* Subtle warm shadow tuned to the cream background */
+  .shadow-warm {
+    box-shadow:
+      0 1px 2px rgb(58 42 30 / 0.04),
+      0 8px 24px rgb(58 42 30 / 0.06),
+      0 24px 56px rgb(58 42 30 / 0.08);
+  }
+
+  .shadow-warm-lg {
+    box-shadow:
+      0 2px 4px rgb(58 42 30 / 0.05),
+      0 16px 40px rgb(58 42 30 / 0.10),
+      0 40px 80px rgb(58 42 30 / 0.14);
+  }
+
+  .border-warm {
+    border: 1px solid rgb(58 42 30 / 0.10);
+  }
+
+  .field-input {
+    @apply h-12 w-full rounded-[14px] border px-4 text-[15px] text-espresso transition-colors duration-300;
+    border-color: rgb(var(--color-espresso) / 0.12);
+    background-color: rgb(var(--color-cream) / 0.55);
+  }
+
+  .field-input::placeholder {
+    color: rgb(var(--color-espresso) / 0.35);
+  }
+
+  .field-input:hover {
+    border-color: rgb(var(--color-espresso) / 0.25);
+  }
+
+  .field-input:focus {
+    border-color: rgb(var(--color-cherry) / 0.55);
+    background-color: rgb(var(--color-sugar));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
