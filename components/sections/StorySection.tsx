@@ -5,7 +5,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { storyAssets } from "@/lib/data";
+import { storyAssets, story } from "@/lib/data";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 /**
@@ -124,41 +124,42 @@ export function StorySection() {
 
           {/* Copy column */}
           <div className="lg:col-span-6 lg:pl-6">
-            <SectionLabel>The craft</SectionLabel>
+            <SectionLabel>Our story</SectionLabel>
 
             <h2 className="mt-5 font-display text-display-lg text-espresso">
               <span className="block overflow-hidden">
                 <span className="story-mask inline-block">
-                  <span>Old-world technique.</span>
+                  <span>Rooted in</span>
                 </span>
               </span>
               <span className="block overflow-hidden">
                 <span className="story-mask inline-block italic text-cherry">
-                  <span>Weekend-morning magic.</span>
+                  <span>Utica, NY.</span>
                 </span>
               </span>
             </h2>
 
-            <div className="story-fade mt-7 max-w-[58ch] space-y-5 text-[17px] leading-relaxed text-espresso/75">
-              <p>
-                We bake fresh using traditional methods, filling each pastry to
-                order with house-made custards and creams. Crisp shells, soft
-                breads, rich cakes. Every detail tuned to feel like the bakery
-                you remember.
-              </p>
-              <p>
-                A weekend trailer on Upchurch Street, run by people who care
-                about the difference between a good cannoli and the real thing.
-                Show up early. Bring a friend. Bring a box home.
-              </p>
+            <div className="story-fade mt-7 max-w-[58ch] space-y-7 text-[16px] leading-relaxed text-espresso/75">
+              <div>
+                <p className="font-display text-[13px] uppercase tracking-label text-espresso/45 mb-2">{story.began.heading}</p>
+                <p>{story.began.body}</p>
+              </div>
+              <div>
+                <p className="font-display text-[13px] uppercase tracking-label text-espresso/45 mb-2">{story.later.heading}</p>
+                <p>{story.later.body}</p>
+              </div>
+              <div>
+                <p className="font-display text-[13px] uppercase tracking-label text-espresso/45 mb-2">{story.today.heading}</p>
+                <p>{story.today.body}</p>
+              </div>
             </div>
 
             <figure className="story-quote mt-12 border-l-2 border-cherry/70 pl-6">
               <blockquote className="font-display text-[26px] leading-snug text-espresso md:text-[30px]">
-                &ldquo;Fresh daily. Filled to order. The way it should be.&rdquo;
+                &ldquo;{story.pullQuote}&rdquo;
               </blockquote>
               <figcaption className="mt-4 text-[12px] uppercase tracking-label text-espresso/50">
-                The bakery, in one line
+                Vincent DeSimone, owner
               </figcaption>
             </figure>
           </div>

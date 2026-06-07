@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -60,21 +61,16 @@ export function Preloader() {
       className="fixed inset-0 z-[80] flex items-center justify-center bg-cream"
     >
       <div ref={markRef} className="flex items-center gap-3">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 22 22"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden
-        >
-          <circle cx="11" cy="11" r="10" stroke="#8E2C3B" strokeWidth="1.2" />
-          <path
-            d="M11 4 C 7 6, 7 16, 11 18 C 15 16, 15 6, 11 4 Z"
-            fill="#8E2C3B"
-            opacity="0.85"
+        <span aria-hidden className="relative h-9 w-9 overflow-hidden rounded-full">
+          <Image
+            src="/utica-bakery-logo.jpg"
+            alt=""
+            fill
+            sizes="36px"
+            className="object-cover"
+            priority
           />
-        </svg>
+        </span>
         <span className="font-display text-xl tracking-tight text-espresso">
           Utica Bakery
         </span>

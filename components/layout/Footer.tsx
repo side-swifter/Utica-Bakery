@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Instagram, Facebook } from "lucide-react";
+import { Instagram, Facebook, Star } from "lucide-react";
 import { business, navLinks } from "@/lib/data";
 
 export function Footer() {
@@ -17,28 +18,23 @@ export function Footer() {
             >
               <span
                 aria-hidden
-                className="grid h-9 w-9 place-items-center rounded-full border border-cream/30"
+                className="relative h-10 w-10 overflow-hidden rounded-full border border-cream/30"
               >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 22 22"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M11 4 C 7 6, 7 16, 11 18 C 15 16, 15 6, 11 4 Z"
-                    fill="#F6EFE3"
-                  />
-                </svg>
+                <Image
+                  src={business.logo}
+                  alt=""
+                  fill
+                  sizes="40px"
+                  className="object-cover"
+                />
               </span>
               <span className="font-display text-2xl tracking-tight">
                 {business.name}
               </span>
             </Link>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-cream/70">
-              Handcrafted Italian and European pastries, breads, cookies, and cakes.
-              Filled fresh, baked weekend mornings, built around old-world technique.
+              The Triangle&apos;s go-to Italian-European bakery for handcrafted,
+              fresh-filled artisan pastries, breads, cookies, cakes, and more.
             </p>
             <div className="mt-8 flex items-center gap-3">
               <a
@@ -58,6 +54,15 @@ export function Footer() {
                 className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-cream/60 hover:text-cream"
               >
                 <Instagram size={17} strokeWidth={1.6} />
+              </a>
+              <a
+                href={business.social.yelp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Utica Bakery on Yelp"
+                className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream/80 transition-colors hover:border-cream/60 hover:text-cream"
+              >
+                <Star size={17} strokeWidth={1.6} />
               </a>
             </div>
           </div>

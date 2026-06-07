@@ -201,8 +201,8 @@ export function Hero() {
             ref={subtextRef}
             className="mt-7 max-w-xl text-[17px] leading-relaxed text-espresso/75"
           >
-            Old-world Italian bakery in Apex. Pastries, breads, cookies, cakes,
-            and house-made creams, every weekend.
+            The Triangle&apos;s go-to Italian-European bakery for handcrafted,
+            fresh-filled artisan pastries, breads, cookies, cakes, and more.
           </p>
 
           <div ref={ctaRef} className="mt-9 flex flex-wrap items-center gap-3">

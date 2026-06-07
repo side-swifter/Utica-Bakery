@@ -1,14 +1,30 @@
 /**
  * Central content store for Utica Bakery.
  * Every section reads from here so real bakery content swaps in one place.
- * TODO: Replace placeholder imagery with real Utica Bakery product photography.
  */
+
+const cdn = "https://images.squarespace-cdn.com/content/v1/5f1cf523df1a5a6c6f3d8923";
+
+// Verified working image URLs from the real Utica Bakery site
+const img = {
+  i1: `${cdn}/1600357860993-7GT853NSB1TEP0U6VYX8/IMG_9004.JPG`,
+  i2: `${cdn}/1600357861273-K7DUHPMHFV1NF25I0XKN/IMG_9005.JPG`,
+  i3: `${cdn}/1600357859872-W251Z3ZPTRSOEJ0VO1X9/IMG_9006.JPG`,
+  i4: `${cdn}/1600357869951-YSLMSC1YY4PE1JJJJ1YG/IMG_9015.JPG`,
+  i5: `${cdn}/1600357876968-BWF4IFW5RFMYUKEKE332/IMG_9016.JPG`,
+  i6: `${cdn}/1600357890302-36AHDHHJKPVRM4RVRO37/IMG_9017.JPG`,
+  i7: `${cdn}/1600357964143-M4DUFP2CB43HWBXMKNRA/IMG_9022.PNG`,
+  i8: `${cdn}/1600357958933-VU6SIKCDA6TX7RSLL445/IMG_9023.PNG`,
+  i9: `${cdn}/1600357921517-G51Z135UE87QB0ZA116N/IMG_9026.JPG`,
+  story: `${cdn}/1603208315846-OHEJK99YMIOAGQCHPTFC/Utica.jpg`,
+};
 
 export const business = {
   name: "Utica Bakery",
-  tagline: "Handcrafted Italian pastries, filled fresh to order.",
+  tagline: "The Triangle's go-to Italian-European bakery.",
   shortDescription:
-    "An authentic Italian-European bakery in Apex, NC. Old-world technique, weekend hours, fresh-filled pastries.",
+    "An authentic artisan Italian-European bakery in Apex, NC specializing in handcrafted pastries, breads, cakes, cookies, and house-made custards and creams.",
+  logo: "/utica-bakery-logo.jpg",
   address: {
     street: "430 Upchurch St",
     city: "Apex",
@@ -24,16 +40,33 @@ export const business = {
     { day: "Saturday", open: "10:00", close: "18:00", label: "10am to 6pm" },
     { day: "Sunday", open: "10:00", close: "18:00", label: "10am to 6pm" },
   ],
-  weekdayNote: "Closed Monday through Friday. Follow Facebook for special weekday pop-ups.",
+  weekdayNote:
+    "Hours of operation will increase as the team grows. Follow Facebook for current days, holiday hours, and product offerings.",
   social: {
-    facebook: "https://www.facebook.com/", // TODO: Replace with real Utica Bakery Facebook URL
-    instagram: "https://www.instagram.com/", // TODO: Replace with real Utica Bakery Instagram URL
+    facebook: "https://www.facebook.com/UticaBakery/",
+    instagram: "https://www.instagram.com/uticabakery/",
+    yelp: "https://www.yelp.com/biz/utica-bakery-apex",
   },
-  // Google Maps embed for 430 Upchurch St, Apex, NC. Uses the public iframe form so no API key is needed.
   mapEmbed:
     "https://maps.google.com/maps?q=430%20Upchurch%20St%2C%20Apex%2C%20NC&t=&z=15&ie=UTF8&iwloc=&output=embed",
   mapDirections:
     "https://www.google.com/maps/dir/?api=1&destination=430+Upchurch+St,Apex,NC",
+};
+
+export const story = {
+  began: {
+    heading: "Where it began…",
+    body: "In its prime, Utica, New York was a bustling city of Italian immigrants who sought to start a new life here in America. With them they brought a wave of rejuvenation, influencing the city's culture through their unique customs and Italian heritage. One of the most recognized traits was their love for authentic Italian pastries and cuisine, produced fresh on a daily basis.",
+  },
+  later: {
+    heading: "Years later…",
+    body: "Over time, many of the immigrants began to leave Utica, branching out to neighboring cities and states. Although most of the older generations have moved on, nothing has changed. Despite the city undergoing rough times, the love and desire for freshly baked Italian goods is still going strong, with dozens of bakeries opening their doors daily.",
+  },
+  today: {
+    heading: "Today…",
+    body: "The underlying appreciation for food and baked Italian traditions is instilled in just about every young bambino's life. This was no different for bakery owner Vincent DeSimone, who adopted his love for Italian cuisine from his parents — both Utica natives. With their support, he attended culinary school, earned his degree in culinary arts along with several certificates, and placed gold in an ACF-sanctioned culinary competition. Today, he strives to use what he's learned to provide his customers with an unforgettable product.",
+  },
+  pullQuote: "All custards and creams made in house — the way it should be.",
 };
 
 export const navLinks = [
@@ -54,219 +87,233 @@ export const trustStats = {
     "Old-world bakery, right in Apex.",
     "A weekend ritual for Cary and Holly Springs locals.",
   ],
-  serviceArea: "Loved by Apex, Cary, Holly Springs, and Raleigh.",
+  serviceArea: "Serving Apex, Cary, Holly Springs, Raleigh, Chapel Hill, and beyond.",
 };
 
-/**
- * Signature pastries. Each item is used by the pinned scroll section and the
- * menu cards. Image URLs are Unsplash placeholders.
- * TODO: Replace every image with real Utica Bakery product photography.
- */
 export const signaturePastries = [
   {
     id: "cannoli",
     name: "Cannoli",
-    short: "Crisp shells filled fresh with house-made cream.",
-    long:
-      "Hand-rolled shells, fried for a perfect snap, then piped to order with sweet ricotta cream. Never sitting. Never soggy. Filled the moment you order.",
-    image:
-      "https://images.unsplash.com/photo-1631206753348-db44968fd440?auto=format&fit=crop&w=1400&q=80",
-    note: "Filled fresh",
+    short: "Crispy tubular shells filled to order with house-made sweetened ricotta cream.",
+    long: "Hand-rolled shells fried for a perfect snap, then piped to order with sweet ricotta cream. Never sitting, never soggy. Plain, with shaved Belgian chocolate, or with chopped pistachios. Plain $4.95 — with add-ons $5.25.",
+    image: img.i1,
+    note: "Filled fresh to order",
   },
   {
     id: "lobster-tails",
     name: "Lobster Tails",
-    short: "Flaky, layered, rich, and made for weekend cravings.",
-    long:
-      "A South Philly classic by way of southern Italy. Hundreds of paper-thin pastry layers wrapped around French cream and chocolate, baked golden, finished with powdered sugar.",
-    image:
-      "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1400&q=80",
-    note: "Weekend favorite",
+    short: "Hundreds of crispy pastry layers filled with your choice of house-made custard or cream.",
+    long: "A South Philly classic by way of southern Italy. Paper-thin pastry layers wrapped around your choice of house-made custard or cream. Full size $7.95. Add $1 for chocolate-hazelnut cream.",
+    image: img.i2,
+    note: "Weekend signature",
   },
   {
     id: "sfogliatelle",
     name: "Sfogliatelle",
-    short: "Delicate pastry folds with old-world texture.",
-    long:
-      "Shaped by hand into hundreds of crisp ridges, filled with sweet ricotta and candied citrus. The Napoli pastry, the way it was meant to be eaten.",
-    image:
-      "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1400&q=80",
+    short: "Crisp ridged pastry filled with sweetened ricotta, semolina, and candied orange peel.",
+    long: "Shaped by hand into hundreds of crisp ridges, filled with sweetened ricotta, semolina, bits of candied orange peel, and a hint of cinnamon. Dusted with powdered sugar. $5.50",
+    image: img.i3,
     note: "Old-world technique",
   },
   {
-    id: "eclairs",
-    name: "Éclairs",
-    short: "Classic pastry, glossy finish, house-made filling.",
-    long:
-      "Crisp choux pastry, piped with vanilla cream, finished with a glossy chocolate top. A patisserie staple, made the long way.",
-    image:
-      "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1400&q=80",
-    note: "Filled fresh",
+    id: "tomato-pie",
+    name: "Tomato Pie",
+    short: "A Utica staple: focaccia with sweet-tomato sauce and savory grated cheese.",
+    long: "The iconic savory treat of Utica, NY. Focaccia with a mildly sweet-tomato sauce, savory grated cheese, and spices. Meant to be eaten at room temperature. Cut into 16 squares. $17.50",
+    image: img.i4,
+    note: "Utica original",
   },
   {
-    id: "stuffed-breads",
-    name: "Stuffed Breads",
-    short: "Savory, hearty, and made for sharing.",
-    long:
-      "Soft enriched dough wrapped around prosciutto, salami, cheeses, and roasted vegetables. Cut into slabs at the table. Built for Sunday afternoons.",
-    image:
-      "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=1400&q=80",
+    id: "stuffed-bread",
+    name: "Stuffed Bread Rolls",
+    short: "Soft enriched rolls wrapped around your choice of savory Italian fillings.",
+    long: "Choose from Pepperoni-Cheese, Spinach-Asiago, Italian Meatball Parmesan, Spicy Sausage & Sweet Roasted Red Peppers, or Roasted Red Peppers, Olive & Feta. All contain cheese. $11.95",
+    image: img.i5,
     note: "Bring to share",
   },
   {
-    id: "cookies-cakes",
-    name: "Cookies & Cakes",
-    short: "Weekend treats, special orders, and celebration classics.",
-    long:
-      "Pignoli, biscotti, sfogliatine, ricotta cake, cassata for big occasions. Order ahead for birthdays, anniversaries, and holiday tables.",
-    image:
-      "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1400&q=80",
-    note: "Special order",
+    id: "croissants",
+    name: "Croissants",
+    short: "Buttery laminated croissants with house-made fillings — almond, pistachio, and more.",
+    long: "Almond Cream $6.50, Chocolate Hazelnut-Almond $6.75, Apricot-Almond $6.50, Pistachio (stuffed with house-made pistachio cream) $6.99. European technique, made fresh each weekend.",
+    image: img.i6,
+    note: "Fresh laminated dough",
   },
 ];
 
-/**
- * Full menu, organized by category. Used by the menu cards.
- * TODO: Confirm weekly rotation list with the bakery.
- */
 export const menuCategories = [
   {
     id: "pastries",
     label: "Pastries",
-    blurb: "Filled to order. Never pre-piped.",
+    blurb: "All fillable pastries filled fresh to order with your choice of house-made custards and creams.",
     items: [
       {
-        name: "Cannoli",
-        description: "Sweet ricotta cream, crisp shell.",
-        tag: "Filled fresh",
-        image:
-          "https://images.unsplash.com/photo-1631206753348-db44968fd440?auto=format&fit=crop&w=900&q=80",
-      },
-      {
         name: "Lobster Tail",
-        description: "Layered shell, French cream, chocolate finish.",
-        tag: "Weekend favorite",
-        image:
-          "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=80",
+        description: "Crispy layered pastry filled with your choice of house-made custard or cream. Add $1 for chocolate-hazelnut cream.",
+        tag: "Weekend signature",
+        price: "$7.95",
+        image: img.i1,
       },
       {
-        name: "Sfogliatella",
-        description: "Hand-folded ridges, ricotta and citrus.",
-        tag: "Old-world",
-        image:
-          "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80",
-      },
-      {
-        name: "Éclair",
-        description: "Vanilla cream, glossy chocolate top.",
+        name: "Cannoli",
+        description: "Crispy tubular shell filled with sweetened ricotta, dusted with confectionary sugar. With shaved Belgian chocolate or chopped pistachios: $5.25.",
         tag: "Filled fresh",
-        image:
-          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80",
+        price: "$4.95",
+        image: img.i2,
+      },
+      {
+        name: "Sfogliatelle",
+        description: "Crisp pastry ridges filled with sweetened ricotta, semolina, candied orange peel, and a hint of cinnamon. Dusted with powdered sugar.",
+        tag: "Old-world",
+        price: "$5.50",
+        image: img.i3,
+      },
+      {
+        name: "Cream Puffs",
+        description: "Classic choux pastry with your choice of filling. St. Joseph Pastry (vanilla custard) and Sfingi (cannoli cream) also available.",
+        tag: "Filled fresh",
+        price: "$6.99",
+        image: img.i4,
       },
     ],
   },
   {
-    id: "breads",
-    label: "Breads & Savory",
-    blurb: "Sliced by the loaf or stuffed for sharing.",
+    id: "savory",
+    label: "Savory",
+    blurb: "Utica staples and savory Italian bakes. The Tomato Pie is cut into 16 squares — bring the whole family.",
     items: [
       {
-        name: "Stuffed Bread",
-        description: "Prosciutto, salami, provolone, roasted veg.",
-        tag: "Bring to share",
-        image:
-          "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=900&q=80",
+        name: "Tomato Pie",
+        description: "A Utica, NY staple. Focaccia with mildly sweet-tomato sauce, savory grated cheese, and spices. Eaten at room temperature. 16 squares.",
+        tag: "Utica original",
+        price: "$17.50",
+        image: img.i5,
       },
       {
-        name: "Italian Loaf",
-        description: "Crackling crust, open crumb, baked fresh.",
+        name: "Stuffed Bread Rolls",
+        description: "All contain cheese. Pepperoni, Spinach-Asiago, Meatball Parmesan, Spicy Sausage & Peppers, or Roasted Red Peppers, Olive & Feta.",
+        tag: "5 varieties",
+        price: "$11.95",
+        image: img.i6,
+      },
+      {
+        name: "Focaccia Slabs",
+        description: "Sunday only. Mediterranean (garlic-oil, ricotta, artichokes, olives, spinach, mozzarella) or Spicy Italiano (garlic-oil, ricotta, pepperoni, cherry peppers).",
+        tag: "Sunday only",
+        price: "$9.95",
+        image: img.i7,
+      },
+      {
+        name: "Quiche (Crustless)",
+        description: "Savory custard of cream, eggs, and cheese. Bacon-Cheddar, Spinach-Swiss, or Pepperoni & Hot Cherry Peppers. Served with garlic-toasted flatbread.",
+        tag: "Any time of day",
+        price: "$6.95",
+        image: img.i8,
+      },
+    ],
+  },
+  {
+    id: "croissants-moons",
+    label: "Croissants & Moons",
+    blurb: "European laminated croissants and the beloved Half Moon — an iconic Utica cookie.",
+    items: [
+      {
+        name: "Pistachio Croissant",
+        description: "Buttery laminated croissant stuffed with house-made pistachio cream.",
+        tag: "House-made filling",
+        price: "$6.99",
+        image: img.i4,
+      },
+      {
+        name: "Almond Cream Croissant",
+        description: "Rich almond cream in a perfectly laminated, buttery croissant. Apricot-Almond also available.",
+        tag: "Classic",
+        price: "$6.50",
+        image: img.i5,
+      },
+      {
+        name: "Half Moon",
+        description: "Chocolate cake-like base topped with half vanilla buttercream and half chocolate fudge. An iconic Utica bakery treat.",
+        tag: "Utica classic",
+        price: "$4.50",
+        image: img.i6,
+      },
+      {
+        name: "Almond Joy Moon",
+        description: "Chocolate cake base with buttercream, toasted almonds, and sweetened shredded coconut.",
         tag: "Weekend favorite",
-        image:
-          "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+        price: "$4.95",
+        image: img.i9,
+      },
+    ],
+  },
+  {
+    id: "cakes-sweets",
+    label: "Cakes & Sweets",
+    blurb: "House-made cake slices and seasonal sweet extras. Celebration orders available with advance notice.",
+    items: [
+      {
+        name: "Italian Rum Cake",
+        description: "Italian sponge doused with rum syrup, filled with house-made custard and fresh fruit, topped with vanilla bean whip and toasted almonds.",
+        tag: "The Cadillac of cakes",
+        price: "$7.95–$8.50",
+        image: img.i7,
       },
       {
-        name: "Focaccia",
-        description: "Olive oil, sea salt, herbs, sliced to order.",
-        tag: "By the slab",
-        image:
-          "https://images.unsplash.com/photo-1573599852326-2d4da0bbe613?auto=format&fit=crop&w=900&q=80",
+        name: "NY Cheesecake",
+        description: "Creamy and rich on a buttery graham crust, served with a dollop of vanilla bean whip. With blueberries or cherries: $6.95.",
+        tag: "Classic",
+        price: "$6.75",
+        image: img.i8,
       },
       {
-        name: "Savory Hand Pies",
-        description: "Spinach, ricotta, sausage, seasonal fillings.",
-        tag: "Rotating",
-        image:
-          "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?auto=format&fit=crop&w=900&q=80",
+        name: "Lemon Panna Cotta",
+        description: "Velvet-smooth eggless custard topped with house-made berry purée or tangy lemon curd, finished with rich vanilla bean whip.",
+        tag: "Seasonal",
+        price: "$6.50",
+        image: img.i9,
+      },
+      {
+        name: "Chocolate-Almond Tiramisu",
+        description: "Flourless and decadent — dense chocolate sheets layered with thick, creamy tiramisu filling. One of our best sellers.",
+        tag: "Best seller",
+        price: "$7.50",
+        image: img.i1,
       },
     ],
   },
   {
     id: "cookies",
     label: "Cookies",
-    blurb: "By the piece or by the tray.",
+    blurb: "By the piece or by the pound. Italian classics and colossal 6 oz. specialties.",
     items: [
       {
-        name: "Pignoli",
-        description: "Almond paste rolled in pine nuts.",
-        tag: "Classic",
-        image:
-          "https://images.unsplash.com/photo-1568051243851-f9b136146e97?auto=format&fit=crop&w=900&q=80",
+        name: "White Rainbow Cookies",
+        description: "Layers of almond cake, apricot and raspberry jam, topped with chocolate ganache. Same great cookie — minus the food coloring. Sold by weight.",
+        tag: "Sold by weight",
+        price: "$25/lb",
+        image: img.i2,
       },
       {
-        name: "Biscotti",
-        description: "Twice-baked, anise or almond.",
-        tag: "Travel well",
-        image:
-          "https://images.unsplash.com/photo-1559656914-a30970c1affd?auto=format&fit=crop&w=900&q=80",
+        name: "Assorted Italian Cookies",
+        description: "Butterballs, almond paste, lemon-anise, Sicilian orange, chocolate meatballs, and ricotta cannoli cookies. One pound box.",
+        tag: "1 lb box",
+        price: "$23",
+        image: img.i3,
       },
       {
-        name: "Rainbow Cookies",
-        description: "Almond layers, raspberry, chocolate finish.",
-        tag: "Holiday tray",
-        image:
-          "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80",
+        name: "Colossal Cookies",
+        description: "A whopping 6 oz. each. Chocolate Chip-Walnut, Lemon-White Chocolate, Rocky Road, Dark Chocolate–Peanut Butter, or Peanut Butter Lovers.",
+        tag: "6 oz. each",
+        price: "$5.99",
+        image: img.i4,
       },
       {
-        name: "Italian Butter Cookies",
-        description: "Assorted shapes, dipped and decorated.",
-        tag: "By the dozen",
-        image:
-          "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80",
-      },
-    ],
-  },
-  {
-    id: "cakes",
-    label: "Cakes & Special Orders",
-    blurb: "Plan ahead for birthdays, weddings, and holidays.",
-    items: [
-      {
-        name: "Ricotta Cake",
-        description: "Honey, citrus zest, light crumb.",
-        tag: "Special order",
-        image:
-          "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",
-      },
-      {
-        name: "Cassata",
-        description: "Sponge, ricotta, candied fruit, marzipan.",
-        tag: "Celebration",
-        image:
-          "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",
-      },
-      {
-        name: "Tiramisu",
-        description: "Espresso, mascarpone, cocoa, made fresh.",
-        tag: "By the tray",
-        image:
-          "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80",
-      },
-      {
-        name: "Custom Celebration Cake",
-        description: "Tell us the occasion. We will design it with you.",
-        tag: "Order ahead",
-        image:
-          "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=900&q=80",
+        name: "Pignoli & Almond Paste",
+        description: "Classic Italian cookies — pine nut pignoli and a variety of almond paste cookies. One pound box.",
+        tag: "1 lb box",
+        price: "$28",
+        image: img.i5,
       },
     ],
   },
@@ -281,12 +328,12 @@ export const processPoints = [
   {
     number: "02",
     title: "House-made custards and creams",
-    body: "Ricotta, pastry cream, mascarpone, lemon curd. Made in small batches, from scratch, every weekend.",
+    body: "Vanilla pastry cream, Belgian chocolate custard, cannoli cream, pistachio mousse, strawberry mousse, and more. Made in small batches from scratch every weekend.",
   },
   {
     number: "03",
     title: "Old-world baking technique",
-    body: "Hand-laminated doughs, slow ferments, recipes passed down. The long way, because shortcuts taste like shortcuts.",
+    body: "Hand-laminated doughs, slow ferments, recipes rooted in Utica's Italian immigrant bakery tradition. The long way, because shortcuts taste like shortcuts.",
   },
   {
     number: "04",
@@ -295,56 +342,49 @@ export const processPoints = [
   },
 ];
 
-/**
- * Curated gallery. Mixes product, process, and place to give visual rhythm.
- * TODO: Replace with real Utica Bakery photography. Vary aspect ratios per intent.
- */
 export const galleryImages = [
   {
-    src: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1100&q=80",
-    alt: "Tray of assorted Italian pastries from the bakery case.",
+    src: img.i1,
+    alt: "Tray of freshly baked Italian pastries from the bakery case.",
     aspect: "aspect-[4/5]",
   },
   {
-    src: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=80",
-    alt: "Crusty Italian bread loaves cooling on a rack.",
+    src: img.i2,
+    alt: "Close-up of a lobster tail pastry.",
     aspect: "aspect-[3/4]",
   },
   {
-    src: "https://images.unsplash.com/photo-1568051243851-f9b136146e97?auto=format&fit=crop&w=1100&q=80",
-    alt: "Close up of pignoli cookies dusted with powdered sugar.",
+    src: img.i3,
+    alt: "Sfogliatelle dusted with powdered sugar.",
     aspect: "aspect-square",
   },
   {
-    src: "https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?auto=format&fit=crop&w=1100&q=80",
-    alt: "Hands shaping bread dough on a floured surface.",
+    src: img.i4,
+    alt: "Assorted Italian pastries displayed in the bakery case.",
     aspect: "aspect-[4/5]",
   },
   {
-    src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1100&q=80",
-    alt: "Slice of ricotta cake on a small ceramic plate.",
+    src: img.i5,
+    alt: "Freshly baked goods at Utica Bakery.",
     aspect: "aspect-[3/4]",
   },
   {
-    src: "https://images.unsplash.com/photo-1573599852326-2d4da0bbe613?auto=format&fit=crop&w=1100&q=80",
-    alt: "Slab of focaccia with herbs and olive oil.",
+    src: img.i6,
+    alt: "Pastries and breads at the Utica Bakery trailer.",
     aspect: "aspect-square",
   },
   {
-    src: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1100&q=80",
-    alt: "Italian rainbow cookies stacked on parchment.",
+    src: img.i7,
+    alt: "Selection of Utica Bakery pastries.",
     aspect: "aspect-[4/5]",
   },
   {
-    src: "https://images.unsplash.com/photo-1488477304112-4944851de03d?auto=format&fit=crop&w=1100&q=80",
-    alt: "Baker pulling a tray of pastries from the oven.",
+    src: img.i8,
+    alt: "Freshly baked goods displayed at the bakery.",
     aspect: "aspect-[3/4]",
   },
 ];
 
-/**
- * Paraphrased local-love themes. NOT scraped exact quotes. Safe for portfolio use.
- */
 export const reviews = [
   {
     body: "The cannoli are filled in front of you. Shells stay crisp. Cream tastes like Sicily.",
@@ -379,24 +419,15 @@ export const reviews = [
 ];
 
 export const heroAssets = {
-  // TODO: Replace with real Utica Bakery hero macro pastry photograph
-  background:
-    "https://images.unsplash.com/photo-1620921568790-c1cf8984624c?auto=format&fit=crop&w=2400&q=85",
-  // TODO: Replace with cutout pastry PNG sitting on transparent background for fake-depth foreground
-  foreground:
-    "https://images.unsplash.com/photo-1631206753348-db44968fd440?auto=format&fit=crop&w=900&q=85",
+  background: img.i4,
+  foreground: img.i7,
 };
 
 export const storyAssets = {
-  // TODO: Replace with real baker / process photograph from Utica Bakery
-  primary:
-    "https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?auto=format&fit=crop&w=1600&q=85",
-  // TODO: Replace with secondary process detail shot
-  secondary:
-    "https://images.unsplash.com/photo-1488477304112-4944851de03d?auto=format&fit=crop&w=1100&q=85",
+  primary: img.story,
+  secondary: img.i6,
 };
 
 export const finalCtaAsset = {
-  // TODO: Replace with cinematic full-bleed pastry close-up
-  src: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=2400&q=85",
+  src: img.i8,
 };

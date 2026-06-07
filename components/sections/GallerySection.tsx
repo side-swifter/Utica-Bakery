@@ -62,7 +62,7 @@ export function GallerySection() {
             </h2>
           </div>
           <p className="gallery-copy max-w-xl text-[16px] leading-relaxed text-espresso/68 lg:col-span-5">
-            The page is ready for real Utica Bakery photography. Until then, these placeholders carry the intended rhythm: product, process, place, and detail.
+            A look inside the case — cannoli, lobster tails, sfogliatelle, stuffed breads, and everything in between. Made fresh every weekend in Apex.
           </p>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -69,21 +70,16 @@ export function Navbar() {
           >
             <span
               aria-hidden
-              className="grid h-9 w-9 place-items-center rounded-full border border-espresso/15 bg-sugar/60 transition-colors group-hover:border-cherry/40"
+              className="relative h-9 w-9 overflow-hidden rounded-full border border-espresso/15 bg-sugar/60 transition-colors group-hover:border-cherry/40"
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 22 22"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden
-              >
-                <path
-                  d="M11 4 C 7 6, 7 16, 11 18 C 15 16, 15 6, 11 4 Z"
-                  fill="#8E2C3B"
-                />
-              </svg>
+              <Image
+                src={business.logo}
+                alt=""
+                fill
+                sizes="36px"
+                className="object-cover"
+                priority
+              />
             </span>
             <span className="font-display text-lg leading-none tracking-tight">
               {business.name}

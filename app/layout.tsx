@@ -18,7 +18,7 @@ const inter = Inter({
 
 const title = "Utica Bakery | Handcrafted Italian-European Bakery in Apex, NC";
 const description =
-  "Fresh-filled Italian and European pastries, house-made creams, breads, cakes, and weekend bakery hours in Apex, NC.";
+  "The Triangle's go-to Italian-European bakery in Apex, NC for fresh-filled artisan pastries, house-made creams, breads, cakes, cookies, and weekend hours.";
 
 export const metadata: Metadata = {
   title,

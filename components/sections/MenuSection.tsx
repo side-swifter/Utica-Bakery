@@ -86,10 +86,17 @@ export function MenuSection() {
               </div>
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display text-[25px] leading-tight text-espresso">
-                    {item.name}
-                  </h3>
-                  <span className="rounded-full bg-pistachio/12 px-3 py-1 text-[11px] font-medium text-pistachio-300">
+                  <div>
+                    <h3 className="font-display text-[25px] leading-tight text-espresso">
+                      {item.name}
+                    </h3>
+                    {"price" in item && item.price && (
+                      <p className="mt-1 font-display text-[18px] leading-none text-cherry">
+                        {item.price as string}
+                      </p>
+                    )}
+                  </div>
+                  <span className="shrink-0 rounded-full bg-pistachio/12 px-3 py-1 text-[11px] font-medium text-pistachio-300">
                     {item.tag}
                   </span>
                 </div>

@@ -39,7 +39,7 @@ export function VisitSection() {
               Look for the black trailer on Upchurch Street.
             </h2>
             <p className="visit-reveal mt-5 max-w-md text-[16px] leading-relaxed text-espresso/68">
-              Weekend bakery hours are simple: Saturday and Sunday from 10 to 6. Follow Facebook for pop-ups, sellouts, and the latest case.
+              Weekend bakery hours are simple: Saturday and Sunday from 10 to 6. Follow Facebook for current days of operation, holiday hours, and product offerings.
             </p>
             <div className="visit-reveal mt-9 flex flex-wrap gap-3">
               <Button href={business.mapDirections} leading={<MapPin size={16} />}>
